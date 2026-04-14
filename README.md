@@ -142,6 +142,30 @@ Detection validation metrics after class-id remapping:
 | mAP50 | 0.8846 |
 | mAP50-95 | 0.4967 |
 
+## Training Curves
+
+Classification training results:
+
+![Classification training curves](docs/results/classification_results.png)
+
+Detection training results:
+
+![Detection training curves](docs/results/detection_results.png)
+
+How to read the main values:
+
+- `train/loss` and `val/loss` show model error during training and validation. A smooth downward trend means the model is learning steadily instead of jumping randomly between unstable states.
+- `box_loss` measures bounding-box localization error. Lower values mean predicted boxes are closer to the labeled tumor regions.
+- `cls_loss` measures class prediction error. Lower values mean the model is becoming better at assigning the right class.
+- `dfl_loss` is an additional YOLO box quality loss. A downward trend usually means box boundaries are becoming more precise.
+- `accuracy_top1` is the share of validation images where the classifier's first prediction is correct.
+- `precision` shows how many predicted detections are correct. Higher precision means fewer false positives.
+- `recall` shows how many true objects are found. Higher recall means fewer missed tumors.
+- `mAP50` measures detection quality at an IoU threshold of 0.50. It is useful for checking whether the model finds objects in roughly the right place.
+- `mAP50-95` averages stricter IoU thresholds from 0.50 to 0.95. It is harder to score high here, so it better reflects how accurately the boxes match the labels.
+
+The classification curves show stable convergence and high validation accuracy. The detection curves also improve over training, but `mAP50-95` is lower than `mAP50`, which means the model often finds the tumor area but still has room to improve bounding-box precision.
+
 Selected detection previews:
 
 ![Detection preview: glioma example 1](docs/results/detection_preview_glioma_1.png)
