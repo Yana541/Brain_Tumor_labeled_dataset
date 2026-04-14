@@ -2,6 +2,11 @@
 
 Pipeline for training and evaluating YOLO models on labeled brain MRI data. The script prepares classification and detection splits, trains YOLO classification and detection models, saves metrics, and creates visual previews of ground-truth and predicted bounding boxes.
 
+The project includes a CPU-friendly workflow for two tasks:
+
+- MRI image classification into `glioma`, `meningioma`, `notumor`, and `pituitary`.
+- Tumor detection for `glioma`, `meningioma`, and `pituitary`, with `notumor` images used as negative examples.
+
 ## Project Contents
 
 - `brain_tumor_yolo_cpu_pipeline.py` - main training and evaluation pipeline.
@@ -9,6 +14,7 @@ Pipeline for training and evaluating YOLO models on labeled brain MRI data. The 
 - `requirements.txt` - Python dependencies.
 - `tests/` - lightweight dataset label checks.
 - `CONTRIBUTING.md` - local checks and data policy.
+- `docs/results/` - selected preview images for the GitHub README.
 
 The following local paths are ignored by Git:
 
@@ -136,7 +142,15 @@ Detection validation metrics after class-id remapping:
 | mAP50 | 0.8846 |
 | mAP50-95 | 0.4967 |
 
-Generated metrics and preview images are stored locally in `brain_tumor_workspace/`. They are intentionally excluded from Git so the repository stays focused on code and reproducible instructions.
+Selected detection previews:
+
+![Detection preview: glioma example 1](docs/results/detection_preview_glioma_1.png)
+
+![Detection preview: glioma example 2](docs/results/detection_preview_glioma_2.png)
+
+![Detection preview: glioma example 3](docs/results/detection_preview_glioma_3.png)
+
+Generated metrics and full preview outputs are stored locally in `brain_tumor_workspace/`. They are intentionally excluded from Git so the repository stays focused on code and reproducible instructions. Only selected documentation images are kept in `docs/results/`.
 
 ## Medical Disclaimer
 
