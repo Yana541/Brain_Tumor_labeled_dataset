@@ -144,10 +144,6 @@ Detection validation metrics after class-id remapping:
 
 ## Training Curves
 
-Classification training results:
-
-![Classification training curves](docs/results/classification_results.png)
-
 Detection training results:
 
 ![Detection training curves](docs/results/detection_results.png)
@@ -164,7 +160,7 @@ How to read the main values:
 - `mAP50` measures detection quality at an IoU threshold of 0.50. It is useful for checking whether the model finds objects in roughly the right place.
 - `mAP50-95` averages stricter IoU thresholds from 0.50 to 0.95. It is harder to score high here, so it better reflects how accurately the boxes match the labels.
 
-The classification curves show stable convergence and high validation accuracy. The detection curves also improve over training, but `mAP50-95` is lower than `mAP50`, which means the model often finds the tumor area but still has room to improve bounding-box precision.
+The detection curves improve over training, but `mAP50-95` is lower than `mAP50`, which means the model often finds the tumor area but still has room to improve bounding-box precision.
 
 Selected detection previews:
 
